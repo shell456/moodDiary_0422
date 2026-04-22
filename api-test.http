@@ -1,0 +1,114 @@
+### ==========================================
+### 日记后端接口测试文件（HTTP Client）
+### 使用方式：
+### 1) 先启动后端服务（默认 8080）
+### 2) 按顺序点击每个请求左侧的 Run
+### 3) 首次创建成功后，把返回中的 id 填到 @diaryId
+### ==========================================
+
+@baseUrl = http://localhost:8080
+@diaryId = 1
+
+### 1. 创建日记（成功场景）
+POST {{baseUrl}}/api/diaries
+Content-Type: application/json
+
+{
+  "title": "今天的心情",
+  "content": "学习了 Spring Boot 和 JPA，感觉进步很大。",
+  "tags": "学习"
+}
+
+### 2. 创建日记（重复创建，验证“今天只能一篇”）
+POST {{baseUrl}}/api/diaries
+Content-Type: application/json
+
+{
+  "title": "重复创建测试",
+  "content": "如果今天已经写过，这里应返回 400。"
+}
+
+### 3. 查询当前用户全部日记（按 createdTime 倒序）
+GET {{baseUrl}}/api/diaries
+
+### 4. 查询今天的日记（有数据返回 200；无数据可能返回 204）
+GET {{baseUrl}}/api/diaries/today
+
+### 5. 按 id 查询单条日记
+GET {{baseUrl}}/api/diaries/{{diaryId}}
+
+### 6. 修改日记（按 id）
+PUT {{baseUrl}}/api/diaries/{{diaryId}}
+Content-Type: application/json
+
+{
+  "title": "更新后的标题",
+  "content": "更新后的内容：继续巩固 Spring 注解与接口开发。",
+  "tags": "复盘"
+}
+
+### 7. 再次查询该日记，确认更新生效
+GET {{baseUrl}}/api/diaries/{{diaryId}}
+
+### 7.1 标签筛选（tag）
+GET {{baseUrl}}/api/diaries?tag=学习
+
+### 7.2 搜索栏关键词搜索（keyword：匹配标题/内容）
+GET {{baseUrl}}/api/diaries?keyword=Spring
+
+### 7.3 标签 + 关键词组合筛选
+GET {{baseUrl}}/api/diaries?tag=学习&keyword=复盘
+
+### 8. 删除日记（成功应返回 204）
+DELETE {{baseUrl}}/api/diaries/{{diaryId}}
+
+### 9. 删除后按 id 再查（应返回 404）
+GET {{baseUrl}}/api/diaries/{{diaryId}}
+
+### 10. 参数校验测试：标题为空（应返回 400）
+POST {{baseUrl}}/api/diaries
+Content-Type: application/json
+
+{
+  "title": "   ",
+  "content": "标题是空白字符串，应该触发 @NotBlank。"
+}
+
+### 11. 参数校验测试：内容为空（应返回 400）
+POST {{baseUrl}}/api/diaries
+Content-Type: application/json
+
+{
+  "title": "校验测试",
+  "content": ""
+}
+
+### 12. 标签校验：包含特殊符号（应返回 400）
+PUT {{baseUrl}}/api/diaries/{{diaryId}}
+Content-Type: application/json
+
+{
+  "title": "标签非法测试",
+  "content": "标签里有特殊符号，应该报错。",
+  "tags": "前端!"
+}
+
+### 13. 标签校验：超过5个字（应返回 400）
+PUT {{baseUrl}}/api/diaries/{{diaryId}}
+Content-Type: application/json
+
+{
+  "title": "标签超长测试",
+  "content": "标签超过5个字，应该报错。",
+  "tags": "学习记录"
+}
+
+### 14. 标签校验：包含逗号（应返回 400）
+PUT {{baseUrl}}/api/diaries/{{diaryId}}
+Content-Type: application/json
+
+{
+  "title": "标签逗号测试",
+  "content": "标签包含逗号，应该报错。",
+  "tags": "学习,生活"
+}

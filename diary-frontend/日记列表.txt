@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>心情日记 - 日记列表</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;family=Noto+Sans+SC:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "background": "#FDF8F0",
+                "surface": "#FFFFFF",
+                "primary": "#49654a",
+                "secondary": "#8BA98A",
+                "tertiary": "#737971",
+                "on-background": "#3a3d39",
+                "outline": "#b7b1a5",
+                "mood-calm": "#9BB8C8",
+                "mood-think": "#B7B1A5",
+                "mood-happy": "#E3C7B6",
+                "mood-melancholy": "#D1C3D8",
+                "mood-energetic": "#E8D1B5"
+            },
+            "borderRadius": {
+                "DEFAULT": "1.5rem",
+                "lg": "2.5rem",
+                "full": "9999px"
+            },
+            "fontFamily": {
+                "headline": ["Plus Jakarta Sans", "Noto Sans SC"],
+                "body": ["Plus Jakarta Sans", "Noto Sans SC"],
+                "label": ["Plus Jakarta Sans", "Noto Sans SC"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans SC', sans-serif;
+            background-color: #FDF8F0;
+            color: #3a3d39;
+        }
+        .glass-header {
+            background: rgba(253, 248, 240, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .spring-animation {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .ai-pulse {
+            animation: pulse-soft 3s infinite ease-in-out;
+        }
+        @keyframes pulse-soft {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen pb-12 font-body">
+<!-- TopAppBar component -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 h-20 glass-header">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-[#49654a] text-2xl" data-icon="menu">menu</span>
+<h1 class="text-2xl font-light text-[#49654a] tracking-widest font-headline">心情日记</h1>
+</div>
+<div class="flex items-center gap-3">
+<!-- AI Analysis Button - Visually Noticeable -->
+<button class="flex items-center gap-1.5 px-4 py-2 bg-primary text-white rounded-full shadow-sm hover:shadow-md transition-all active:scale-95 ai-pulse">
+<span class="material-symbols-outlined text-lg" data-icon="auto_awesome">auto_awesome</span>
+<span class="text-[10px] font-bold tracking-widest uppercase">AI 分析</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-outline/20 flex items-center justify-center overflow-hidden hover:opacity-80 transition-opacity cursor-pointer">
+<span class="material-symbols-outlined text-[#49654a]" data-icon="person">person</span>
+</div>
+</div>
+</header>
+<main class="max-w-2xl mx-auto px-6 pt-24">
+<!-- Search Bar Section -->
+<div class="mb-8">
+<div class="relative group">
+<span class="absolute left-6 top-1/2 -translate-y-1/2 material-symbols-outlined text-tertiary" data-icon="search">search</span>
+<input class="w-full pl-16 pr-6 py-4 bg-surface border-none rounded-full shadow-sm text-on-background placeholder:text-outline/70 focus:ring-1 focus:ring-secondary/30 transition-all font-light text-sm" placeholder="搜索关键词或标签..." type="text"/>
+</div>
+<!-- Quick Chips -->
+<div class="flex gap-3 mt-4 overflow-x-auto no-scrollbar pb-2">
+<span class="px-5 py-1.5 bg-mood-calm/20 text-[#49654a] rounded-full text-[10px] font-medium tracking-wide whitespace-nowrap"># 冥想</span>
+<span class="px-5 py-1.5 bg-surface text-tertiary rounded-full text-[10px] font-medium tracking-wide whitespace-nowrap border border-background"># 旅行</span>
+<span class="px-5 py-1.5 bg-surface text-tertiary rounded-full text-[10px] font-medium tracking-wide whitespace-nowrap border border-background"># 工作记录</span>
+<span class="px-5 py-1.5 bg-surface text-tertiary rounded-full text-[10px] font-medium tracking-wide whitespace-nowrap border border-background"># 梦境</span>
+</div>
+</div>
+<!-- Diary List Canvas -->
+<div class="space-y-4">
+<!-- Diary Entry Card 1: 平静 (Calm) -->
+<article class="bg-[#9BB8C8]/10 rounded-lg p-5 spring-animation hover:translate-y-[-2px] shadow-[0_4px_20px_rgba(0,0,0,0.02)] border border-[#9BB8C8]/10 cursor-pointer">
+<div class="flex justify-between items-center mb-3">
+<div class="flex items-center gap-3">
+<p class="text-[9px] tracking-[0.15em] text-outline uppercase font-bold">4月8日 星期二</p>
+<div class="flex items-center gap-2">
+<span class="px-3 py-1 bg-mood-calm text-white rounded-full text-[10px] font-bold tracking-wider">平静</span>
+<span class="text-sm leading-none">🍃</span>
+</div>
+</div>
+<div class="relative w-8 h-8 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90">
+<circle class="text-background" cx="16" cy="16" fill="transparent" r="14" stroke="currentColor" stroke-width="2.5"></circle>
+<circle class="text-mood-calm" cx="16" cy="16" fill="transparent" r="14" stroke="currentColor" stroke-dasharray="87.9" stroke-dashoffset="26" stroke-linecap="round" stroke-width="2.5"></circle>
+</svg>
+<span class="absolute text-[9px] font-bold text-on-background">70</span>
+</div>
+</div>
+<p class="text-on-background/80 leading-relaxed text-sm font-light line-clamp-2 tracking-wide">
+                    今天在公园的长椅上坐了很久，看着远处的湖面波纹。这种不需要追赶时间的时刻，让我的内心感到无比的安宁和治愈。
+                </p>
+</article>
+<!-- Diary Entry Card 2: 思考 (Thinking) -->
+<article class="bg-[#B7B1A5]/10 rounded-lg p-5 spring-animation hover:translate-y-[-2px] shadow-[0_4px_20px_rgba(0,0,0,0.02)] border border-[#B7B1A5]/10 cursor-pointer">
+<div class="flex justify-between items-center mb-3">
+<div class="flex items-center gap-3">
+<p class="text-[9px] tracking-[0.15em] text-outline uppercase font-bold">4月7日 星期一</p>
+<div class="flex items-center gap-2">
+<span class="px-3 py-1 bg-mood-think text-white rounded-full text-[10px] font-bold tracking-wider">思考</span>
+<span class="text-sm leading-none">📖</span>
+</div>
+</div>
+<div class="relative w-8 h-8 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90">
+<circle class="text-background" cx="16" cy="16" fill="transparent" r="14" stroke="currentColor" stroke-width="2.5"></circle>
+<circle class="text-mood-think" cx="16" cy="16" fill="transparent" r="14" stroke="currentColor" stroke-dasharray="87.9" stroke-dashoffset="42" stroke-linecap="round" stroke-width="2.5"></circle>
+</svg>
+<span class="absolute text-[9px] font-bold text-on-background">52</span>
+</div>
+</div>
+<p class="text-on-background/80 leading-relaxed text-sm font-light line-clamp-2 tracking-wide">
+                    关于未来的职业规划，今天又有了新的想法。虽然还是有些迷茫，但至少开始尝试去拆解那些看起来无法逾越的难题。
+                </p>
+</article>
+<!-- Diary Entry Card 3: 愉悦 (Happy) -->
+<article class="bg-[#E3C7B6]/10 rounded-lg p-5 spring-animation hover:translate-y-[-2px] shadow-[0_4px_20px_rgba(0,0,0,0.02)] border border-[#E3C7B6]/10 cursor-pointer">
+<div class="flex justify-between items-center mb-3">
+<div class="flex items-center gap-3">
+<p class="text-[9px] tracking-[0.15em] text-outline uppercase font-bold">4月6日 星期日</p>
+<div class="flex items-center gap-2">
+<span class="px-3 py-1 bg-mood-happy text-white rounded-full text-[10px] font-bold tracking-wider">愉悦</span>
+<span class="text-sm leading-none">☀️</span>
+</div>
+</div>
+<div class="relative w-8 h-8 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90">
+<circle class="text-background" cx="16" cy="16" fill="transparent" r="14" stroke="currentColor" stroke-width="2.5"></circle>
+<circle class="text-mood-happy" cx="16" cy="16" fill="transparent" r="14" stroke="currentColor" stroke-dasharray="87.9" stroke-dashoffset="10" stroke-linecap="round" stroke-width="2.5"></circle>
+</svg>
+<span class="absolute text-[9px] font-bold text-on-background">88</span>
+</div>
+</div>
+<p class="text-on-background/80 leading-relaxed text-sm font-light line-clamp-2 tracking-wide">
+                    清晨爬山真的是个不错的决定。站在山顶俯瞰云海的一瞬间，感觉所有的压力都被风吹走了。大自然的力量真的好神奇。
+                </p>
+</article>
+<!-- Diary Entry Card 4: 充沛 (Energetic) -->
+<article class="bg-[#E8D1B5]/10 rounded-lg p-5 spring-animation hover:translate-y-[-2px] shadow-[0_4px_20px_rgba(0,0,0,0.02)] border border-[#E8D1B5]/10 cursor-pointer">
+<div class="flex justify-between items-center mb-3">
+<div class="flex items-center gap-3">
+<p class="text-[9px] tracking-[0.15em] text-outline uppercase font-bold">4月5日 星期六</p>
+<div class="flex items-center gap-2">
+<span class="px-3 py-1 bg-mood-energetic text-white rounded-full text-[10px] font-bold tracking-wider">充沛</span>
+<span class="text-sm leading-none">⚡</span>
+</div>
+</div>
+<div class="relative w-8 h-8 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90">
+<circle class="text-background" cx="16" cy="16" fill="transparent" r="14" stroke="currentColor" stroke-width="2.5"></circle>
+<circle class="text-mood-energetic" cx="16" cy="16" fill="transparent" r="14" stroke="currentColor" stroke-dasharray="87.9" stroke-dashoffset="5" stroke-linecap="round" stroke-width="2.5"></circle>
+</svg>
+<span class="absolute text-[9px] font-bold text-on-background">94</span>
+</div>
+</div>
+<p class="text-on-background/80 leading-relaxed text-sm font-light line-clamp-2 tracking-wide">
+                    完成了本周所有的运动目标。这种掌控自己身体和节奏的感觉太棒了，充满了向前的动力。
+                </p>
+</article>
+</div>
+</main>
+<!-- FAB: 写新日记 -->
+<button class="fixed bottom-10 right-8 w-14 h-14 bg-[#8BA98A] text-white rounded-full shadow-[0_8px_30px_rgba(139,169,138,0.3)] flex items-center justify-center hover:scale-110 transition-transform z-40 group active:scale-95">
+<span class="material-symbols-outlined text-2xl" data-icon="edit_note">edit_note</span>
+</button>
+</body></html>

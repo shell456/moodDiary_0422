@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 参考设计图的浅米白 + 鼠尾草绿色系 -->
+    <color name="color_background">#FCFAF6</color>
+    <color name="color_surface">#FFFFFF</color>
+    <color name="color_surface_soft">#F8F6F1</color>
+    <color name="color_primary">#88A786</color>
+    <color name="color_primary_dim">#5E805D</color>
+    <color name="color_on_surface">#3E5A3D</color>
+    <color name="color_on_surface_variant">#7C8078</color>
+    <color name="color_outline">#D8D6CE</color>
+
+    <color name="mood_calm">#BFD2DE</color>
+    <color name="mood_think">#CEC8BC</color>
+    <color name="mood_happy">#E9D6C8</color>
+
+    <color name="white">#FFFFFF</color>
+    <color name="black_12">#1F000000</color>
+</resources>

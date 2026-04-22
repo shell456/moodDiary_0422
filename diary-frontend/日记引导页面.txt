@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>心情日记 - 开启治愈之旅</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Be+Vietnam+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary": "#8BA98A", // Bamboo Green
+                    "primary-dim": "#7A9879",
+                    "background": "#FDF8F0", // Rice White
+                    "surface": "#FFFFFF", // White
+                    "surface-container-low": "#FDF8F0",
+                    "surface-container-lowest": "#FFFFFF",
+                    "on-surface": "#49654a",
+                    "on-surface-variant": "#737971",
+                    "secondary-container": "#8BA98A", // Using primary color for consistency in Japanese aesthetic
+                    "tertiary-container": "#E3C7B6", // Persimmon Pink
+                    "outline-variant": "#B7B1A5", // Gray
+                    "primary-container": "#E3C7B6", // Soft peach accent
+                    "accent-blue": "#9BB8C8",
+                    "on-primary": "#FFFFFF"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3.5rem", // Increased for Japanese minimalist curves
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans", "PingFang SC", "Noto Sans SC"],
+                    "body": ["Plus Jakarta Sans", "PingFang SC", "Noto Sans SC"],
+                    "label": ["Plus Jakarta Sans", "PingFang SC", "Noto Sans SC"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', 'PingFang SC', sans-serif;
+            background-color: #FDF8F0;
+            color: #49654a;
+            -webkit-font-smoothing: antialiased;
+        }
+        .japanese-blur {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface overflow-hidden">
+<main class="relative min-h-screen flex flex-col items-center justify-between px-8 py-16 md:py-24">
+<!-- Abstract Decorative Elements - Softened for Komorebi Serenity -->
+<div class="absolute top-[-10%] right-[-10%] w-[500px] h-[500px] bg-primary/5 rounded-full blur-[100px] -z-10"></div>
+<div class="absolute bottom-[-5%] left-[-5%] w-[400px] h-[400px] bg-tertiary-container/10 rounded-full blur-[80px] -z-10"></div>
+<!-- Top Branding / Header Space -->
+<div class="w-full max-w-lg text-center md:text-left flex flex-col items-center md:items-start">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-primary text-3xl font-light" data-icon="spa">spa</span>
+<h1 class="text-2xl font-light font-headline tracking-[0.2em] text-primary">心情日记</h1>
+</div>
+</div>
+<!-- Central Illustration Section -->
+<div class="relative w-full max-w-2xl flex justify-center items-center py-8">
+<!-- Tonal Layering: The Sanctuary Frame -->
+<div class="absolute inset-0 bg-surface-container-low rounded-xl scale-95 opacity-50 -rotate-1"></div>
+<div class="relative w-full aspect-square md:aspect-video overflow-hidden rounded-xl bg-surface shadow-[0_4px_30px_rgba(0,0,0,0.02)] flex items-center justify-center p-6 border border-[#EBE3D5]">
+<img alt="Peaceful person writing in a journal" class="w-full h-full object-cover rounded-lg opacity-90 mix-blend-multiply" data-alt="Soft ethereal illustration of a person sitting peacefully by a window writing in a journal, warm sunset lighting, lavender and peach tones, minimalist hand-drawn style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUDnfrQN14dcNGmoQJ55DSeaVD_uHGF_nILWY86fmqaEH6KSFG72FfTjj62YWcVyrbBzFon4B96zb-H_CLwXaDHYJ3RH5SnouQoOgfGJ5FXV5hGF-CiDscSZ-5S6Tg0WtM0VSRQjqUyZTBKzRGmr9PWULwfjnWX-73cdaqE4G9L18khWkWUBfbqyvtIBtjzcQadny96urv8MxxkZAAavcxiWmugKd8ArB7HJkAOOhy7gUn3_g0k2tEf-8YrsiHfmrwclLinmPX3KVq"/>
+<!-- Overlay Gradient for Integration -->
+<div class="absolute inset-0 bg-gradient-to-t from-white/20 to-transparent"></div>
+</div>
+<!-- Floating "Mood Pebbles" - Updated Colors -->
+<div class="absolute top-10 right-4 md:right-10 px-4 py-2 bg-primary/90 japanese-blur rounded-full text-white text-xs font-medium shadow-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="sentiment_satisfied">sentiment_satisfied</span>
+            平静
+        </div>
+<div class="absolute bottom-20 left-4 md:left-0 px-4 py-2 bg-tertiary-container/90 japanese-blur rounded-full text-on-surface text-xs font-medium shadow-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="lightbulb">lightbulb</span>
+            灵感
+        </div>
+</div>
+<!-- Content & CTA -->
+<div class="w-full max-w-xl text-center flex flex-col items-center gap-8">
+<div class="space-y-4">
+<h2 class="text-4xl md:text-5xl font-light font-headline text-on-surface leading-tight tracking-tight">
+                心情日记
+            </h2>
+<p class="text-on-surface-variant text-lg md:text-xl leading-relaxed max-w-md mx-auto font-light">
+                AI 自动分析你的心情，无需手动标记。<br/>
+<span class="text-primary font-medium">写下你的文字，感受情绪的温度。</span>
+</p>
+</div>
+<!-- Primary CTA Button - Bamboo Green -->
+<button class="group relative px-12 py-5 bg-primary text-on-primary rounded-full font-headline font-medium text-lg shadow-[0_8px_25px_rgba(139,169,138,0.3)] transition-all duration-500 hover:scale-[1.02] active:scale-95">
+<div class="flex items-center gap-3">
+                开启治愈之旅
+                <span class="material-symbols-outlined transition-transform duration-500 group-hover:translate-x-1" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</button>
+<!-- Secondary Navigation / Pagination Dots -->
+<div class="flex gap-2 mt-4">
+<div class="w-8 h-1.5 rounded-full bg-primary/60"></div>
+<div class="w-2 h-1.5 rounded-full bg-outline-variant/30"></div>
+<div class="w-2 h-1.5 rounded-full bg-outline-variant/30"></div>
+</div>
+</div>
+<!-- Subtle Footer Note -->
+<footer class="mt-12 opacity-40 text-xs tracking-[0.3em] uppercase font-label">
+        Gentle Sanctuary • Designed for Mental Clarity
+    </footer>
+</main>
+<!-- Decorative Corner "Scent" - Visual Sensory Detail -->
+<div class="fixed bottom-12 right-12 hidden lg:flex items-center gap-3 text-primary/30 rotate-90 origin-right">
+<span class="text-xs font-label tracking-[0.2em] font-light">Breathe In</span>
+<div class="w-12 h-[1px] bg-primary/20"></div>
+</div>
+</body></html>
